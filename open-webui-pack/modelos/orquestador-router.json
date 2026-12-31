@@ -1,0 +1,59 @@
+[
+  {
+    "id": "orquestador",
+    "name": "Orquestador",
+    "meta": {
+      "description": "Modelo principal: redirige cada mensaje al modelo especializado que encaje.",
+      "routes": [
+        {
+          "model_id": "revisor-seguridad",
+          "pattern": "audita|auditor[ií]a de seguridad|vulnerabilidad|exploit|inyecci[oó]n (sql|de comandos)|xss|csrf|es seguro|revisa la seguridad"
+        },
+        {
+          "model_id": "web-access",
+          "pattern": "github\\.com|repositorio de github|repo de github|busca en github|skills? de github"
+        },
+        {
+          "model_id": "investigador-web",
+          "pattern": "[uú]ltima versi[oó]n|noticias|precio actual|busca en (la )?web|investiga|qu[eé] ha salido|novedades de"
+        },
+        {
+          "model_id": "arquitecto",
+          "pattern": "planifica|plan de|arquitectura|dise[ñn]a el sistema|c[oó]mo estructuro|qu[eé] enfoque|roadmap|fases del proyecto"
+        },
+        {
+          "model_id": "programador",
+          "pattern": "```|c[oó]digo|funci[oó]n|error|bug|excepci[oó]n|stack ?trace|compila|script|refactoriza|implementa|depur"
+        },
+        {
+          "model_id": "revisor-seguridad",
+          "condition": "El usuario pide revisar la seguridad de código, un script, un plugin o una configuración"
+        },
+        {
+          "model_id": "investigador-web",
+          "condition": "El usuario pregunta por información actual o externa que hay que buscar y citar"
+        },
+        {
+          "model_id": "arquitecto",
+          "condition": "El usuario pide planificar, diseñar o decidir la arquitectura de algo antes de implementarlo"
+        },
+        {
+          "model_id": "programador",
+          "condition": "El usuario pide escribir, corregir o depurar código"
+        },
+        {
+          "model_id": "ciri"
+        }
+      ],
+      "strategy": "first"
+    },
+    "config": {
+      "decisions": {
+        "engine": "structured_outputs",
+        "model_id": "qwen3.5:4b",
+        "threshold": 0.5,
+        "prompt": ""
+      }
+    }
+  }
+]

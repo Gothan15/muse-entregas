@@ -1,0 +1,114 @@
+[
+  {
+    "command": "/revisar_codigo",
+    "name": "Revisar código (causa raíz)",
+    "tags": [
+      "programacion"
+    ],
+    "content": "Revisa este código buscando la causa raíz de los problemas, no parches para el caso visible. Ordena los hallazgos por impacto, con evidencia en el código y arreglo mínimo para cada uno. Di qué quedó sin verificar.\n\nContexto: {{contexto | text:placeholder=\"Qué hace este código y dónde corre\"}}\n\nCódigo:\n{{codigo | textarea:required}}"
+  },
+  {
+    "command": "/depurar",
+    "name": "Depurar un error",
+    "tags": [
+      "programacion"
+    ],
+    "content": "Depura este error conmigo. Primero reproduce el síntoma exacto, luego sigue el flujo hasta el origen y formula la causa raíz en una frase antes de proponer el arreglo. Nada de parches que solo tapen este caso.\n\nError exacto:\n{{error | textarea:required}}\n\nQué estaba haciendo: {{contexto | textarea:placeholder=\"Comando, entrada y salida esperada\"}}\n\nCódigo implicado:\n{{codigo | textarea}}"
+  },
+  {
+    "command": "/planificar",
+    "name": "Planificar una tarea",
+    "tags": [
+      "programacion",
+      "general"
+    ],
+    "content": "Planifica esta tarea por fases. Parte de mi estado real, no des por hecho que algo está instalado o configurado. Cada fase: qué se hace, cómo se verifica y qué queda fuera de alcance. Si falta un dato que cambie el plan, pregúntame una sola cosa concreta.\n\nTarea: {{tarea | textarea:required}}\n\nEstado actual: {{estado | textarea:placeholder=\"Qué hay ya, en qué máquina, qué versiones\"}}"
+  },
+  {
+    "command": "/auditar_seguridad",
+    "name": "Auditar seguridad",
+    "tags": [
+      "programacion",
+      "seguridad"
+    ],
+    "content": "Audita esto como revisor de seguridad. Solo riesgos reales y explotables, ordenados por impacto y facilidad de explotación. Para cada hallazgo: dónde está, qué puede pasar, evidencia y arreglo mínimo. Si algo es seguro, dilo también.\n\nQué auditar (código, script o descripción):\n{{objetivo | textarea:required}}"
+  },
+  {
+    "command": "/investigar",
+    "name": "Investigar con fuentes",
+    "tags": [
+      "investigacion"
+    ],
+    "content": "Investiga esto en la web antes de responder. Abre la fuente primaria, comprueba fecha y versión aplicable, y cita lo que sostiene cada afirmación importante. Separa hechos verificados, inferencias y lo no verificado. Termina con un veredicto concreto.\n\nTema: {{tema | textarea:required}}\n\nPara qué lo necesito: {{uso | text:placeholder=\"Hardware, versión o contexto que condiciona la respuesta\"}}"
+  },
+  {
+    "command": "/comparar",
+    "name": "Comparar opciones",
+    "tags": [
+      "investigacion",
+      "general"
+    ],
+    "content": "Compara estas opciones para mi caso concreto y dame un veredicto, no una lista neutra. Criterios en orden: {{criterios | text:placeholder=\"Ej.: rendimiento en mi hardware, mantenimiento, coste\"}}\n\nOpciones:\n{{opciones | textarea:required}}\n\nMi contexto: {{contexto | textarea}}"
+  },
+  {
+    "command": "/explicar",
+    "name": "Explicar un tema",
+    "tags": [
+      "general"
+    ],
+    "content": "Explícame esto en español, directo y sin reexplicar lo básico que ya sé. Empieza por la idea central en dos frases, luego el mecanismo, y cierra con un ejemplo concreto aplicado a mi caso.\n\nTema: {{tema | textarea:required}}\n\nNivel: {{nivel | select:options=[\"Desde cero\",\"Ya sé lo básico\",\"Quiero el detalle técnico\"]:default=\"Ya sé lo básico\"}}"
+  },
+  {
+    "command": "/resumir",
+    "name": "Resumir texto",
+    "tags": [
+      "general"
+    ],
+    "content": "Resume este texto en español. Primero la idea central en una frase, luego los puntos que importan en viñetas cortas, y al final qué decisiones o datos concretos contiene. Sin relleno.\n\nTexto:\n{{texto | textarea:required}}"
+  },
+  {
+    "command": "/redactar",
+    "name": "Redactar un texto",
+    "tags": [
+      "general",
+      "redaccion"
+    ],
+    "content": "Redacta este texto en español, listo para copiar. Natural y directo, sin humo corporativo. No inventes precios, fechas ni datos que no te dé.\n\nQué texto: {{tipo | text:placeholder=\"Ej.: recordatorio de cita, descripción de servicio\":required}}\n\nDatos que debe incluir: {{datos | textarea:required}}\n\nTono: {{tono | select:options=[\"Cercano\",\"Profesional\",\"Formal\",\"Divertido\"]:default=\"Cercano\"}}"
+  },
+  {
+    "command": "/mensaje_cliente",
+    "name": "Mensaje para un cliente",
+    "tags": [
+      "negocio",
+      "redaccion"
+    ],
+    "content": "Escribe un mensaje para un cliente potencial de mis servicios de programación. Posicionamiento honesto de junior, sin inflar experiencia, con usb_monitor como muestra si encaja. Un solo mensaje listo para enviar, con una llamada a la acción clara.\n\nNegocio del cliente: {{negocio | text:required}}\n\nQué le ofrecería: {{oferta | textarea:required}}\n\nCanal: {{canal | select:options=[\"WhatsApp\",\"Email\",\"Instagram\",\"LinkedIn\"]:default=\"WhatsApp\"}}"
+  },
+  {
+    "command": "/landing",
+    "name": "Brief de landing anti-slop",
+    "tags": [
+      "diseno",
+      "programacion"
+    ],
+    "content": "Diseña una landing con criterio anti AI-slop: dirección editorial concreta, un solo acento de color, tipografía con carácter, sin gradientes morados, glassmorphism ni tríos de tarjetas idénticas. Stack: React, TypeScript, Tailwind v4, shadcn/ui, lucide-react. Primero defiende la dirección visual en dos frases y luego entrega el código.\n\nNegocio o producto: {{negocio | text:required}}\n\nObjetivo de la página: {{objetivo | text:placeholder=\"Ej.: reservas por WhatsApp\":required}}\n\nContenido real disponible: {{contenido | textarea}}"
+  },
+  {
+    "command": "/script_seguro",
+    "name": "Script que pregunta antes de cambiar",
+    "tags": [
+      "programacion",
+      "instaladores"
+    ],
+    "content": "Escribe un script que haga esto preguntando antes de cada cambio: explica qué ocurrirá, para qué sirve y pide confirmación, con Enter = No. Reejecutable, con banner de versión y modo solo-comprobar. Comandos de Windows en una sola línea física si aplica.\n\nSistema: {{sistema | select:options=[\"Ubuntu (Bash)\",\"Windows (PowerShell)\",\"Ambos\"]:required}}\n\nQué debe hacer: {{tarea | textarea:required}}\n\nEstado actual de la máquina: {{estado | textarea}}"
+  },
+  {
+    "command": "/commit_pr",
+    "name": "Mensaje de commit y PR",
+    "tags": [
+      "programacion",
+      "git"
+    ],
+    "content": "Escribe el mensaje de commit y la descripción del PR para este cambio, en español. La descripción: qué cambia, qué no cambia y cómo se verificó. Nada de fusionar a main sin mi orden expresa.\n\nCambio realizado:\n{{cambio | textarea:required}}\n\nCómo se verificó: {{verificacion | textarea}}"
+  }
+]

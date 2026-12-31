@@ -1,4 +1,4 @@
-# Pack Open WebUI para Gothan (v6, para Open WebUI 0.14.2)
+# Pack Open WebUI para Gothan (v7, para Open WebUI 0.14.2)
 
 Herramientas, skills, modelos, conocimiento y prompts para tu servidor,
 con tu setup actual (weui.zip) podado e integrado: ver `MIGRACION.md`.
@@ -11,8 +11,9 @@ web de DuckDuckGo ya configurada.
 - `skills/` — 11 skills en Markdown (6 de método + tus 5 de frontend React/TS).
 - `herramientas/` — 4 herramientas Python para Workspace > Tools, con JSON
   importables en `herramientas/importables/` para busqueda_web y github_publico.
-- `modelos/MODELOS.md` — fichas de 6 modelos personalizados con prompt,
-  parámetros, skills y herramientas enlazadas, y pruebas rápidas.
+- `modelos/importables/modelos-gothan.json` — 7 modelos importables de una
+  vez (los 6 de las fichas + tu Web Access) con bases exactas de tu
+  selector. `modelos/MODELOS.md` queda como referencia y pruebas rápidas.
 - `conocimiento/` — 4 bases de conocimiento general sobre IA local (una
   carpeta por base): mundo IA, Ollama y modelos locales, Docker y
   Ubuntu, y Open WebUI.
@@ -47,9 +48,9 @@ Si Open WebUI no corre en Docker, usa `http://localhost:11434`.
 
 ### 3. Modelos (10 minutos)
 
-Sigue `modelos/MODELOS.md` ficha a ficha en **Workspace > Models > +**.
-En cada modelo enlaza las skills y herramientas que indica la ficha y
-deja **Function Calling = Native**.
+En **Workspace > Models**, menú junto a **+** > **Import**, sube
+`modelos/importables/modelos-gothan.json`. Revisa en uno que **Function
+Calling = Native** y que skills y herramientas quedaron enlazadas.
 
 ### 4. Conocimiento (5 minutos)
 

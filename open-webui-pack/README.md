@@ -1,4 +1,4 @@
-# Pack Open WebUI para Gothan (v7, para Open WebUI 0.14.2)
+# Pack Open WebUI para Gothan (v8, para Open WebUI 0.14.2)
 
 Herramientas, skills, modelos, conocimiento y prompts para tu servidor,
 con tu setup actual (weui.zip) podado e integrado: ver `MIGRACION.md`.

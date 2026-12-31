@@ -1,0 +1,40 @@
+BASES DE CONOCIMIENTO - NOMBRES Y DESCRIPCIONES
+Copia cada bloque en Workspace > Conocimiento > Crear.
+Privado y límites en "Usar ajuste global". Después de crear cada base,
+entra en ella y sube su carpeta con el botón +.
+
+==================================================
+1. Carpeta: conocimiento/01-mundo-ia
+--------------------------------------------------
+Nombre:
+Mundo IA
+
+Descripción:
+Conceptos LLM, RAG, embeddings, agentes y MCP
+
+==================================================
+2. Carpeta: conocimiento/02-ollama-y-modelos-locales
+--------------------------------------------------
+Nombre:
+Ollama y modelos locales
+
+Descripción:
+Comandos, Modelfile, API, VRAM y cuantización
+
+==================================================
+3. Carpeta: conocimiento/03-docker-y-ubuntu
+--------------------------------------------------
+Nombre:
+Docker y Ubuntu
+
+Descripción:
+Contenedores, GPU, copias, diagnóstico y seguridad
+
+==================================================
+4. Carpeta: conocimiento/04-open-webui
+--------------------------------------------------
+Nombre:
+Open WebUI
+
+Descripción:
+Workspace, tool calling, RAG, datos y arquitectura local

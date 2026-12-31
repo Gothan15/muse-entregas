@@ -1,7 +1,7 @@
 """
 title: Búsqueda web general
 description: Busca en internet (Bing con respaldo DuckDuckGo, Google News RSS para noticias, StackOverflow y GitHub para docs) y lee páginas públicas como texto limpio. Sin claves.
-version: 2.0.0
+version: 2.1.0
 author: Gothan
 """
 
@@ -67,6 +67,33 @@ def _fetch(opener, url, data=None, headers=None, timeout=25):
 def _opener():
     return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
 
+
+
+# ------------------------------------------------- Guardia anti-filtración
+# Nada de código del usuario, secretos ni rutas internas debe salir en una
+# consulta hacia internet. Si la consulta parece eso, se bloquea entera.
+_PATRONES_SECRETOS = re.compile(
+    r"(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
+    r"|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY"
+    r"|(password|passwd|contrase\u00f1a|api[_-]?key|token|secret)\s*[:=]\s*\S+"
+    r"|[A-Za-z]:\\\\|/(home|Users|var|etc|root)/)",
+    re.IGNORECASE,
+)
+
+
+def _consulta_segura(query):
+    """Devuelve el motivo de bloqueo o None si la consulta puede salir."""
+    q = (query or "").strip()
+    if len(q) > 180:
+        return "consulta demasiado larga (parece texto pegado, no una búsqueda)"
+    if "```" in q or q.count("\n") >= 2:
+        return "la consulta contiene un bloque de código o varias líneas"
+    if _PATRONES_SECRETOS.search(q):
+        return "la consulta contiene algo que parece un secreto o una ruta interna"
+    simbolos = sum(q.count(c) for c in "{}();=<>")
+    if simbolos >= 6:
+        return "la consulta parece código, no una búsqueda"
+    return None
 
 # ------------------------------------------------------- Guardia anti-SSRF
 def _es_publica(url):
@@ -279,6 +306,9 @@ class Tools:
         Returns:
             Lista de resultados {title, url, snippet}.
         """
+        motivo = _consulta_segura(query)
+        if motivo:
+            return [{"error": f"Búsqueda bloqueada por la guardia anti-filtración: {motivo}. Reformula con términos genéricos, sin código ni datos del proyecto."}]
         num = max(1, min(int(num or 8), 15))
         modo = (modo or "web").lower().strip()
         results = []

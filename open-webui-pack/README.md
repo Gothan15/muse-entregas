@@ -1,4 +1,4 @@
-# Pack Open WebUI para Gothan (v10, para Open WebUI 0.14.2)
+# Pack Open WebUI para Gothan (v11, para Open WebUI 0.14.2)
 
 Herramientas, skills, modelos, conocimiento y prompts para tu servidor,
 con tu setup actual (weui.zip) podado e integrado: ver `MIGRACION.md`.
@@ -85,6 +85,13 @@ entra igual.
 - No metas tokens en las Valves: se guardan en texto plano por defecto.
 - Si algún día activas el Tool Sandbox, estas herramientas dejan de
   funcionar tal cual (usan `urllib`): habría que adaptarlas.
+
+## Seguridad anti-filtraciones
+
+`SEGURIDAD.md`: separación por modelo, guardia en las herramientas que
+bloquea consultas con código o secretos, ajustes de la instancia y la
+opción de red. La skill `anti-filtraciones` va enlazada en todos los
+modelos.
 
 ## Orquestador
 

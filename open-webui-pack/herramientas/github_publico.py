@@ -13,6 +13,34 @@ import urllib.parse
 import urllib.request
 
 
+
+# ------------------------------------------------- Guardia anti-filtración
+# Nada de código del usuario, secretos ni rutas internas debe salir en una
+# consulta hacia internet. Si la consulta parece eso, se bloquea entera.
+_PATRONES_SECRETOS = re.compile(
+    r"(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
+    r"|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY"
+    r"|(password|passwd|contrase\u00f1a|api[_-]?key|token|secret)\s*[:=]\s*\S+"
+    r"|[A-Za-z]:\\\\|/(home|Users|var|etc|root)/)",
+    re.IGNORECASE,
+)
+
+
+def _consulta_segura(query):
+    """Devuelve el motivo de bloqueo o None si la consulta puede salir."""
+    q = (query or "").strip()
+    if len(q) > 180:
+        return "consulta demasiado larga (parece texto pegado, no una búsqueda)"
+    if "```" in q or q.count("\n") >= 2:
+        return "la consulta contiene un bloque de código o varias líneas"
+    if _PATRONES_SECRETOS.search(q):
+        return "la consulta contiene algo que parece un secreto o una ruta interna"
+    simbolos = sum(q.count(c) for c in "{}();=<>")
+    if simbolos >= 6:
+        return "la consulta parece código, no una búsqueda"
+    return None
+
+
 class Tools:
     def __init__(self):
         pass
@@ -102,6 +130,9 @@ class Tools:
 
     async def buscar_repositorios(self, consulta: str, cantidad: int = 5) -> str:
         """
+        motivo = _consulta_segura(consulta)
+        if motivo:
+            return f"Búsqueda bloqueada por la guardia anti-filtración: {motivo}."
         Busca repositorios públicos en GitHub por palabras clave, ordenados por estrellas.
         :param consulta: Palabras clave de búsqueda
         :param cantidad: Cuántos resultados mostrar, entre 1 y 10

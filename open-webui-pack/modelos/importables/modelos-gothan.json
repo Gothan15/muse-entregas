@@ -18,7 +18,8 @@
       "skillIds": [
         "revision-causa-raiz",
         "trabajo-git-seguro",
-        "guardar-conocimiento"
+        "guardar-conocimiento",
+        "anti-filtraciones"
       ],
       "capabilities": {
         "web_search": false,
@@ -57,7 +58,8 @@
         "lucide-react-icons",
         "vercel-react-best-practices",
         "google-style-monorepo-quality",
-        "diseno-anti-ai-slop"
+        "diseno-anti-ai-slop",
+        "anti-filtraciones"
       ],
       "capabilities": {
         "web_search": false,
@@ -87,7 +89,8 @@
         "utilidades_deterministas"
       ],
       "skillIds": [
-        "revision-causa-raiz"
+        "revision-causa-raiz",
+        "anti-filtraciones"
       ],
       "capabilities": {
         "web_search": false,
@@ -119,7 +122,8 @@
       ],
       "skillIds": [
         "investigacion-verificada",
-        "guardar-conocimiento"
+        "guardar-conocimiento",
+        "anti-filtraciones"
       ],
       "capabilities": {
         "web_search": true,
@@ -154,7 +158,8 @@
       "skillIds": [
         "redaccion-clara",
         "investigacion-verificada",
-        "guardar-conocimiento"
+        "guardar-conocimiento",
+        "anti-filtraciones"
       ],
       "capabilities": {
         "web_search": true,
@@ -182,7 +187,9 @@
       "toolIds": [
         "utilidades_deterministas"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "anti-filtraciones"
+      ],
       "capabilities": {
         "web_search": false,
         "citations": true,
@@ -222,7 +229,8 @@
         "guardar_conocimiento"
       ],
       "skillIds": [
-        "guardar-conocimiento"
+        "guardar-conocimiento",
+        "anti-filtraciones"
       ]
     },
     "access_grants": [],

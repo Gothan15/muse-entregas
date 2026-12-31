@@ -12,11 +12,13 @@
       "description": "Planifica, diseña y revisa antes de escribir código.",
       "toolIds": [
         "estado_ollama",
-        "github_publico"
+        "github_publico",
+        "guardar_conocimiento"
       ],
       "skillIds": [
         "revision-causa-raiz",
-        "trabajo-git-seguro"
+        "trabajo-git-seguro",
+        "guardar-conocimiento"
       ],
       "capabilities": {
         "web_search": false,
@@ -112,10 +114,12 @@
       "description": "Investiga con búsqueda web y citas, verificando versiones y fechas.",
       "toolIds": [
         "busqueda_web",
-        "github_publico"
+        "github_publico",
+        "guardar_conocimiento"
       ],
       "skillIds": [
-        "investigacion-verificada"
+        "investigacion-verificada",
+        "guardar-conocimiento"
       ],
       "capabilities": {
         "web_search": true,
@@ -144,11 +148,13 @@
     "meta": {
       "description": "Asistente general en español: conversación, redacción, ideas y ayuda diaria.",
       "toolIds": [
-        "utilidades_deterministas"
+        "utilidades_deterministas",
+        "guardar_conocimiento"
       ],
       "skillIds": [
         "redaccion-clara",
-        "investigacion-verificada"
+        "investigacion-verificada",
+        "guardar-conocimiento"
       ],
       "capabilities": {
         "web_search": true,
@@ -212,7 +218,11 @@
       ],
       "toolIds": [
         "busqueda_web",
-        "github_publico"
+        "github_publico",
+        "guardar_conocimiento"
+      ],
+      "skillIds": [
+        "guardar-conocimiento"
       ]
     },
     "access_grants": [],

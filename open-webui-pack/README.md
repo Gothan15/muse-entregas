@@ -1,4 +1,4 @@
-# Pack Open WebUI para Gothan (v8, para Open WebUI 0.14.2)
+# Pack Open WebUI para Gothan (v9, para Open WebUI 0.14.2)
 
 Herramientas, skills, modelos, conocimiento y prompts para tu servidor,
 con tu setup actual (weui.zip) podado e integrado: ver `MIGRACION.md`.
@@ -85,6 +85,16 @@ entra igual.
 - No metas tokens en las Valves: se guardan en texto plano por defecto.
 - Si algún día activas el Tool Sandbox, estas herramientas dejan de
   funcionar tal cual (usan `urllib`): habría que adaptarlas.
+
+## Guardado automático en conocimiento
+
+La herramienta **Guardar en conocimiento** + la skill `guardar-conocimiento`
+hacen que Arquitecto, Investigador, Ciri y Web Access guarden solos lo útil
+y duradero en la base que encaje, creando una base nueva si el tema no va
+en ninguna. Necesita una API key de tu cuenta: créala en **Settings >
+Account > API Keys** y pégala en las Valves de la herramienta; si la URL
+por defecto (`http://localhost:8080`) no responde, ajusta `base_url` a
+como se vea Open WebUI desde su propio proceso.
 
 ## Qué no hace este pack
 

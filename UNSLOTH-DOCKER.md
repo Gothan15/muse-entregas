@@ -11,9 +11,13 @@ Ubuntu con la RTX 4090.
 - Bajada: 2026-12-31
 - Tarball completo: `unsloth-latest.tar`, 13.067.128.320 bytes (13 GB)
 - SHA-256 del tarball: `52e6d0dfe7f3c9f06e3b4f63644abc429bdbdfdbff2d1e2c5e099c0340476534`
-- Partes: 7 archivos `unsloth-latest.tar.part-aa` … `part-ag` en la Release
-  `unsloth-latest-2026-12-31` de este repo (6 partes de 1.992.294.400 bytes
-  y la última de 1.113.361.920 bytes).
+- Partes: 7 archivos `unsloth-latest.tar.part-aa` … `part-ag` (6 de
+  1.992.294.400 bytes y la última de 1.113.361.920 bytes), guardadas por
+  Ciri. OJO: no están subidas a este repo: GitHub limita la subida web a
+  25 MB por archivo y el conector de Ciri no sube assets de Release. La vía
+  recomendada mientras el servidor Ubuntu tenga internet es `docker pull`
+  directo en el servidor; esta nota guarda digest y hashes para verificar
+  que es la misma imagen.
 
 SHA-256 de cada parte:
 
